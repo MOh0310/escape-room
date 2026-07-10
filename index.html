@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Escape Programmer</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Tajawal:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=9.0-android-universal">
+</head>
+<body class="auth-checking">
+
+    <!-- Dark + Neon + Hacker/Cyberpunk background -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+    <div class="scanlines"></div>
+
+    <!-- AUTH CHECK LOADING GATE: prevents login screen flashing before session check finishes -->
+    <section class="auth-loading-screen" id="auth-loading-screen" aria-live="polite">
+        <div class="auth-loading-card">
+            <div class="auth-loading-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <span>Checking secure access...</span>
+            <small>Preparing Escape Programmer</small>
+        </div>
+    </section>
+
+    <!-- SUPABASE AUTH GATE -->
+    <section class="auth-screen" id="auth-screen" aria-live="polite">
+        <div class="auth-orb auth-orb-one"></div>
+        <div class="auth-orb auth-orb-two"></div>
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="auth-logo"><i class="fa-solid fa-terminal"></i></div>
+                <div>
+                    <span class="auth-kicker">SECURE ACCESS</span>
+                    <h1>Escape <span>Programmer</span></h1>
+                </div>
+            </div>
+
+            <p class="auth-subtitle">
+                Sign in to enter the cyber C++ mission, or continue instantly as a guest.
+            </p>
+
+            <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+                <button class="auth-tab active" id="auth-tab-login" type="button" data-auth-tab="login">Login</button>
+                <button class="auth-tab" id="auth-tab-signup" type="button" data-auth-tab="signup">Create Account</button>
+            </div>
+
+            <form class="auth-form active" id="auth-login-form" data-auth-form="login">
+                <label for="auth-login-email">Email</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input id="auth-login-email" type="email" placeholder="player@email.com" autocomplete="email" required>
+                </div>
+
+                <label for="auth-login-password">Password</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input id="auth-login-password" type="password" placeholder="Your password" autocomplete="current-password" required>
+                </div>
+
+                <button class="btn btn-primary auth-main-btn" id="btn-auth-login" type="submit">
+                    Enter Mission <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <form class="auth-form" id="auth-signup-form" data-auth-form="signup">
+                <label for="auth-signup-email">Email</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input id="auth-signup-email" type="email" placeholder="new-player@email.com" autocomplete="email" required>
+                </div>
+
+                <label for="auth-signup-password">Password</label>
+                <div class="auth-input-wrap">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <input id="auth-signup-password" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required>
+                </div>
+
+                <button class="btn btn-primary auth-main-btn" id="btn-auth-signup" type="submit">
+                    Create & Play <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+
+            <div class="auth-divider"><span>or</span></div>
+
+            <button class="btn btn-secondary auth-guest-btn" id="btn-auth-guest" type="button">
+                <i class="fa-solid fa-gamepad"></i> Continue Without Account
+            </button>
+
+            <button class="auth-link-btn" id="btn-auth-reset" type="button">
+                Forgot password? Send reset link
+            </button>
+
+            <div class="developer-name-panel hidden" id="developer-name-panel" aria-live="polite">
+                <div class="developer-name-icon"><i class="fa-solid fa-id-badge"></i></div>
+                <span class="auth-kicker">PLAYER IDENTITY</span>
+                <h2>Choose your Developer Name</h2>
+                <p>This name will appear in your mission completion message and inside your account profile.</p>
+                <form id="developer-name-form">
+                    <label for="developer-name-input">Developer Name</label>
+                    <div class="auth-input-wrap">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                        <input id="developer-name-input" type="text" placeholder="Example: Mahmoud" autocomplete="nickname" minlength="2" maxlength="18" required>
+                    </div>
+                    <button class="btn btn-primary auth-main-btn" id="btn-save-developer-name" type="submit">
+                        Save Developer Name <i class="fa-solid fa-check"></i>
+                    </button>
+                </form>
+                <small class="developer-name-note">You can use letters, numbers, spaces, dash, or underscore.</small>
+            </div>
+
+            <div class="auth-message" id="auth-message"></div>
+        </div>
+    </section>
+
+    <!-- Top cyber navigation -->
+    <button class="hamburger-btn" id="btn-open-menu" aria-label="Open menu" aria-controls="side-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="side-menu" id="side-menu" aria-hidden="true">
+        <div class="side-menu-header">
+            <div class="menu-logo">
+                <i class="fa-solid fa-laptop-code"></i>
+                <span>Escape <strong>Programmer</strong></span>
+            </div>
+        </div>
+
+        <div class="menu-view menu-home-view active" id="menu-home-view">
+            <button class="menu-nav-card" type="button" data-menu-page="about">
+                <span class="menu-nav-icon"><i class="fa-solid fa-circle-info"></i></span>
+                <span>
+                    <strong>About Game</strong>
+                    <small>Story, goal, and how the cyber escape works</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button class="menu-nav-card" type="button" data-menu-page="mechanism">
+                <span class="menu-nav-icon"><i class="fa-solid fa-list-check"></i></span>
+                <span>
+                    <strong>Game Mechanism</strong>
+                    <small>Clear rules and step-by-step play flow</small>
+                </span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+
+            <div class="menu-section developer-profile-card" id="user-profile-widget">
+                <div class="profile-top-row">
+                    <div>
+                        <span class="menu-kicker">Developer C++</span>
+                        <h3 id="dev-rank">متدرب C++</h3>
+                    </div>
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                </div>
+                <div class="dev-progress-bar-container">
+                    <div class="dev-progress-bar" id="dev-progress-bar" style="width: 0%;"></div>
+                </div>
+                <span class="profile-details">XP: <strong id="dev-xp-value">0</strong>%</span>
+            </div>
+
+
+            <div class="menu-section auth-user-card" id="auth-user-card">
+                <span class="menu-kicker">Account Access</span>
+                <div class="auth-user-main">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <div>
+                        <strong id="auth-user-label">Guest Mode</strong>
+                        <small id="auth-user-email">Not signed in</small>
+                    </div>
+                </div>
+                <div class="auth-user-actions">
+                    <button class="btn btn-secondary btn-small" id="btn-auth-switch" type="button">Switch</button>
+                    <button class="btn btn-secondary btn-small" id="btn-auth-logout" type="button">Logout</button>
+                </div>
+            </div>
+
+            <button class="btn btn-exit drawer-exit-btn" id="btn-trigger-exit">
+                <i class="fa-solid fa-door-open"></i> Exit Game
+            </button>
+        </div>
+
+        <div class="menu-view menu-detail-view" id="menu-detail-view">
+            <button class="menu-back-btn" type="button" id="btn-menu-back">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+
+            <article class="menu-detail-page" data-menu-detail="about">
+                <span class="menu-kicker">About Game</span>
+                <h3>Cyber C++ Escape Room</h3>
+                <p>
+                    Escape Programmer is an interactive cyberpunk learning game built to train your C++ thinking.
+                    You enter locked digital rooms, inspect code, search for a hidden <strong>C++</strong> mark, and solve
+                    programming puzzles to unlock the next room.
+                </p>
+                <p>
+                    The game focuses on real university-style C++ topics: variables, loops, arrays, references,
+                    pointers, classes, memory, polymorphism, templates, and smart pointers. It is not just guessing;
+                    every question is designed to make you trace code like a real programmer.
+                </p>
+                <div class="detail-highlight">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Goal: escape all rooms, raise your XP, and reach 100% mission progress.</span>
+                </div>
+            </article>
+
+            <article class="menu-detail-page" data-menu-detail="mechanism">
+                <span class="menu-kicker">Game Mechanism</span>
+                <h3>How to Play</h3>
+                <div class="mechanism-steps">
+                    <div class="mechanism-step"><strong>01</strong><span><b>Start:</b> press Start Adventure.</span></div>
+                    <div class="mechanism-step"><strong>02</strong><span><b>Choose:</b> pick your C++ level.</span></div>
+                    <div class="mechanism-step"><strong>03</strong><span><b>Find C++:</b> look around the room and tap the hidden mark.</span></div>
+                    <div class="mechanism-step"><strong>04</strong><span><b>Answer:</b> choose the correct C++ option.</span></div>
+                    <div class="mechanism-step"><strong>05</strong><span><b>Unlock:</b> correct answers open the next room.</span></div>
+                    <div class="mechanism-step"><strong>06</strong><span><b>Finish:</b> complete all stages to reach 100%.</span></div>
+                </div>
+            </article>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTAINER -->
+    <div class="app-container">
+
+        <!-- 1. LANDING SCREEN -->
+        <section id="screen-intro" class="screen active landing-screen">
+            <div class="landing-hero card">
+                <h1>Escape <span>Programmer</span></h1>
+                <button class="btn btn-primary btn-large hero-start-btn" id="btn-go-to-levels">
+                    Start Adventure <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. CHALLENGES / LEVEL SELECT SCREEN -->
+        <section id="screen-levels" class="screen challenges-screen">
+            <div class="screen-shell">
+                <div class="screen-title-area cyber-title-area">
+                    <button class="btn btn-secondary btn-back" id="btn-back-to-intro">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+                    <span class="section-eyebrow">Mission Control</span>
+                    <h2>Choose Your Challenge</h2>
+                    <p>Start with the daily debugging mission or enter a C++ escape room.</p>
+                </div>
+
+
+                <div class="daily-challenge-box daily-top daily-compact daily-featured" id="daily-challenge-panel">
+                    <div class="daily-header daily-toggle" id="daily-challenge-toggle" role="button" tabindex="0" aria-expanded="false" title="Open Daily Challenge">
+                        <div class="daily-title-row">
+                            <i class="fa-solid fa-calendar-day daily-icon"></i>
+                            <div>
+                                <span class="daily-eyebrow">Today’s Mission</span>
+                                <h3>Daily Challenge</h3>
+                            </div>
+                        </div>
+                        <div class="daily-header-actions">
+                            <span class="daily-badge" id="daily-badge-status">Unsolved</span>
+                            <span class="daily-open-cue"><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+                    </div>
+                    
+                    <div class="daily-body" id="daily-challenge-body">
+                        <p class="daily-intro-text">One beginner-level True/False C++ challenge every day. Solve it for bonus XP.</p>
+                        
+                        <div class="code-container simple-code">
+                            <pre><code id="daily-challenge-code">// code loaded dynamically</code></pre>
+                        </div>
+
+                        <p class="daily-question-text" id="daily-challenge-question">Loading question...</p>
+
+                        <div class="options-container daily-options-container" id="daily-options-container"></div>
+
+                        <div class="input-container daily-fallback-input" id="daily-challenge-input-area">
+                            <div class="terminal-input-row">
+                                <span class="prompt-symbol">guest@compiler:~$</span>
+                                <input type="text" id="daily-challenge-input" class="terminal-input" placeholder="Type the exact answer..." autocomplete="off">
+                                <button class="btn btn-primary" id="btn-submit-daily">Check</button>
+                            </div>
+                        </div>
+
+                        <div class="feedback-msg hidden" id="daily-challenge-feedback"></div>
+
+                        <div class="daily-close-row">
+                            <button class="btn btn-secondary btn-small" id="btn-close-daily" type="button">
+                                <i class="fa-solid fa-chevron-up"></i> Hide Daily Challenge
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="levels-section-header">
+                    <span class="section-eyebrow">Difficulty Rooms</span>
+                    <h3>Select Your Level</h3>
+                </div>
+
+                <div class="levels-grid">
+
+                <!-- Beginner Card -->
+                <div class="level-card cyber-level beginner-card" data-level="beginner">
+                    <div class="level-badge b-badge">Level 01</div>
+                    <div class="level-icon level-terminal">
+                        <i class="fa-solid fa-terminal"></i>
+                    </div>
+                    <h3>Beginner</h3>
+                    <p>Start with clear beginner C++ tracing: variables, loops, arrays, scopes, and output prediction.</p>
+                    <ul class="level-topics">
+                        <li><i class="fa-solid fa-check"></i> Variables, data types, and expressions</li>
+                        <li><i class="fa-solid fa-check"></i> Loops, conditions, and counters</li>
+                        <li><i class="fa-solid fa-check"></i> Arrays, indexes, and scope rules</li>
+                        <li><i class="fa-solid fa-check"></i> Output prediction challenges</li>
+                    </ul>
+                    <button class="btn btn-level btn-beginner">Enter Beginner Room</button>
+                </div>
+
+                <!-- Intermediate Card -->
+                <div class="level-card cyber-level intermediate-card" data-level="intermediate">
+                    <div class="level-badge i-badge">Level 02</div>
+                    <div class="level-icon level-network">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h3>Intermediate</h3>
+                    <p>Beginner-style questions with harder traces: nested loops, mixed operators, scopes, arrays, and logic.</p>
+                    <ul class="level-topics">
+                        <li><i class="fa-solid fa-check"></i> Nested loops and accumulators</li>
+                        <li><i class="fa-solid fa-check"></i> Mixed arithmetic and modulo logic</li>
+                        <li><i class="fa-solid fa-check"></i> Scope tracing and array indexes</li>
+                        <li><i class="fa-solid fa-check"></i> Harder output prediction</li>
+                    </ul>
+                    <button class="btn btn-level btn-intermediate">Enter Intermediate Room</button>
+                </div>
+
+                <!-- Advanced Card -->
+                <div class="level-card cyber-level advanced-card" data-level="advanced">
+                    <div class="level-badge a-badge">Level 03</div>
+                    <div class="level-icon level-core">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <h3>Advanced</h3>
+                    <p>Advance into the old intermediate track: pointers, references, classes, constructors, and memory behavior.</p>
+                    <ul class="level-topics">
+                        <li><i class="fa-solid fa-check"></i> Pointers, addresses, and references</li>
+                        <li><i class="fa-solid fa-check"></i> Pass by value vs pass by reference</li>
+                        <li><i class="fa-solid fa-check"></i> Classes, structs, and constructors</li>
+                        <li><i class="fa-solid fa-check"></i> Basic dynamic memory</li>
+                    </ul>
+                    <button class="btn btn-level btn-advanced">Enter Advanced Room</button>
+                </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GAMEPLAY SCREEN -->
+        <section id="screen-game" class="screen">
+            <div class="game-layout">
+                
+                <!-- Sidebar Control Panel -->
+                <div class="game-sidebar">
+                    <div class="card sidebar-card">
+                        <button class="btn btn-secondary btn-small" id="btn-abandon-game">
+                            <i class="fa-solid fa-right-from-bracket"></i> مغادرة الغرفة
+                        </button>
+                        
+                        <div class="game-status-info">
+                            <span class="game-info-label">المستوى المحدد:</span>
+                            <span class="game-info-val" id="info-current-level">Beginner</span>
+                        </div>
+
+                        <hr>
+
+                        <!-- Circular Progress Tracker -->
+                        <div class="progress-radial-container">
+                            <div class="radial-progress-wrapper">
+                                <svg class="radial-progress" viewBox="0 0 100 100">
+                                    <circle class="radial-bg" cx="50" cy="50" r="40" />
+                                    <circle class="radial-bar" id="radial-progress-bar" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="251.2" />
+                                </svg>
+                                <div class="radial-progress-text">
+                                    <span class="percentage" id="info-percentage">0%</span>
+                                    <span class="subtext">إنجاز المرحلة</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="progress-indicators-list">
+                            <div class="indicator-item">
+                                <span class="ind-lbl">المرحلة الحالية:</span>
+                                <span class="ind-val"><strong id="info-current-stage">1</strong> / 6</span>
+                            </div>
+                            <div class="indicator-item">
+                                <span class="ind-lbl">الغرفة الحالية:</span>
+                                <span class="ind-val"><strong id="info-current-room">1</strong> / 3</span>
+                            </div>
+                        </div>
+
+                        <div class="room-keys-status">
+                            <span class="keys-title">مفاتيح الغرفة الحالية:</span>
+                            <div class="keys-row">
+                                <div class="key-indicator" id="key-1"><i class="fa-solid fa-key"></i> الغرفة 1</div>
+                                <div class="key-indicator" id="key-2"><i class="fa-solid fa-key"></i> الغرفة 2</div>
+                                <div class="key-indicator" id="key-3"><i class="fa-solid fa-key"></i> الغرفة 3</div>
+                            </div>
+                        </div>
+
+                        <div class="powerups-status" id="powerups-status">
+                            <span class="powerups-title">Power Rewards</span>
+                            <div class="powerups-row">
+                                <div class="powerup-chip eliminate-chip" title="Remove two wrong answers"><i class="fa-solid fa-filter-circle-xmark"></i> <span id="eliminators-count">0</span></div>
+                                <div class="powerup-chip freeze-chip" title="Add time in timed rooms"><i class="fa-solid fa-stopwatch"></i> <span id="time-freezes-count">0</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Escape Room Area -->
+                <div class="game-room-workspace">
+                    <div class="workspace-header enhanced-workspace-header">
+                        <div>
+                            <h2>
+                                <i class="fa-solid fa-magnifying-glass-chart"></i> 
+                                ابحث عن كلمة <span class="highlight-text">C++</span> المخفية في الغرفة لتشغيل الاختبار!
+                            </h2>
+                            <p class="hint-message" id="hint-message">ابدأ بالبحث داخل شاشة الكمبيوتر أو حول المكتب.</p>
+                        </div>
+                        <button class="btn btn-secondary btn-small" id="btn-hint">
+                            <i class="fa-solid fa-lightbulb"></i> تلميح
+                        </button>
+                    </div>
+
+                    <!-- Room Visual Container -->
+                    <div class="room-canvas" id="room-canvas-container">
+                        <!-- Dynamic interior elements will be generated here -->
+                        
+                        <div class="room-hud">
+                            <span class="hud-ip"><i class="fa-solid fa-ethernet"></i> IP: 192.168.1.104</span>
+                            <span class="hud-status"><i class="fa-solid fa-shield-halved"></i> FIREWALL: ACTIVE</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 4. QUESTION POPUP MODAL (Terminal theme) -->
+    <div class="modal-overlay" id="modal-question">
+        <div class="modal-card terminal-modal">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="term-btn close"></span>
+                    <span class="term-btn minimize"></span>
+                    <span class="term-btn maximize"></span>
+                </div>
+                <div class="terminal-title">cpp_compiler_test.sh</div>
+            </div>
+            <div class="terminal-body">
+                <div class="question-intro">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="question-intro-text">تنبيه: بوابة الغرفة مغلقة! قم بحل المشكلة البرمجية التالية لتفعيل كود فك التشفير:</span>
+                </div>
+
+                <div class="challenge-mode-bar hidden" id="challenge-mode-bar">
+                    <span id="challenge-mode-label">NORMAL LOCK</span>
+                    <span class="timer-pill hidden" id="question-timer-pill"><i class="fa-solid fa-stopwatch"></i> <strong id="question-timer-value">30</strong>s</span>
+                </div>
+
+                <!-- Code block representation -->
+                <div class="code-container">
+                    <pre><code id="code-snippet-display">// C++ Code sample will be loaded here</code></pre>
+                </div>
+
+                <!-- Actual Question text -->
+                <p class="question-text" id="question-text-display">ما هو ناتج العملية التالية؟</p>
+
+                <!-- Question Hint -->
+                <div class="question-hint-box" id="question-hint-box">
+                    <button class="btn btn-secondary btn-small question-hint-btn" id="btn-question-hint" type="button">
+                        <i class="fa-solid fa-lightbulb"></i> Free Hint
+                    </button>
+                    <button class="btn btn-secondary btn-small eliminate-btn" id="btn-eliminate-two" type="button">
+                        <i class="fa-solid fa-filter-circle-xmark"></i> 50/50 <span class="hint-count-badge" id="eliminate-count-badge">0</span>
+                    </button>
+                    <button class="btn btn-secondary btn-small time-freeze-btn" id="btn-time-freeze" type="button">
+                        <i class="fa-solid fa-stopwatch"></i> Time Freeze <span class="hint-count-badge" id="time-freeze-count-badge">0</span>
+                    </button>
+                    <p class="question-hint-text hidden" id="question-hint-text"></p>
+                </div>
+
+                <!-- Multiple-choice answers -->
+                <div class="options-container" id="question-options-container"></div>
+
+                <!-- Fallback text input kept for compatibility if a question has no options -->
+                <div class="input-container" id="question-input-area">
+                    <div class="terminal-input-row">
+                        <span class="prompt-symbol">guest@compiler:~$</span>
+                        <input type="text" id="question-input" class="terminal-input" placeholder="اكتب ناتج المخرجات (Output) هنا..." autocomplete="off">
+                        <button class="btn btn-primary" id="btn-submit-question">تحقق من الحل</button>
+                    </div>
+                </div>
+
+                <!-- Result Message overlay -->
+                <div class="feedback-msg hidden" id="question-feedback">
+                    <p class="msg-content"><i class="fa-solid fa-circle-xmark"></i> إجابة خاطئة! راجع الكود البرمجي وحاول مجدداً.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. EXIT SECURE LOCK MODAL (Blocks page navigation) -->
+    <div class="modal-overlay" id="modal-exit-lock">
+        <div class="modal-card exit-lock-card">
+            <div class="lock-icon-wrapper">
+                <i class="fa-solid fa-lock-open unlock-anim"></i>
+            </div>
+            <h2>تأكيد الإغلاق الآمن للنظام (System Terminate)</h2>
+            <p class="exit-desc">
+                لا يمكنك مغادرة الويبسايت إلا بعد فك تشفير هذا السؤال البسيط لضمان حفظ بياناتك بنجاح!
+            </p>
+
+            <div class="exit-question-area">
+                <div class="code-container simple-code">
+                    <pre><code id="exit-code-display">// code</code></pre>
+                </div>
+                <p class="exit-question-text" id="exit-question-display">سؤال الخروج هنا؟</p>
+
+                <!-- Multiple-choice answers for exit lock -->
+                <div class="options-container exit-options-container" id="exit-options-container"></div>
+
+                <!-- Fallback input field if an exit question has no options -->
+                <div class="input-container" id="exit-input-area">
+                    <div class="terminal-input-row">
+                        <span class="prompt-symbol">guest@compiler:~$</span>
+                        <input type="text" id="exit-input" class="terminal-input" placeholder="اكتب الإجابة هنا..." autocomplete="off">
+                        <button class="btn btn-primary" id="btn-submit-exit">فك قفل الخروج</button>
+                    </div>
+                </div>
+
+                <div class="feedback-msg hidden" id="exit-feedback">
+                    <p class="msg-content"><i class="fa-solid fa-circle-xmark"></i> الكود خاطئ! لا يزال النظام مقفلاً.</p>
+                </div>
+            </div>
+
+            <div class="exit-actions">
+                <button class="btn btn-secondary" id="btn-cancel-exit">إلغاء وتكملة اللعبة</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 6. MISSION COMPLETE MODAL -->
+    <div class="modal-overlay" id="modal-mission-complete">
+        <div class="modal-card mission-complete-card">
+            <div class="mission-complete-glow"></div>
+            <div class="mission-complete-icon">
+                <i class="fa-solid fa-terminal"></i>
+            </div>
+            <span class="mission-kicker">SYSTEM STATUS: CLEAR</span>
+            <h2>MISSION COMPLETE</h2>
+            <p>
+                Congratulations, operator. You decrypted all rooms, reached <strong>100%</strong> mission progress,
+                and earned a <strong>+20% XP bonus</strong> for your Developer C++ profile.
+            </p>
+            <div class="mission-stats">
+                <div><strong>100%</strong><span>Progress</span></div>
+                <div><strong>+20%</strong><span>XP Bonus</span></div>
+                <div><strong>Secure</strong><span>Compiler Gate</span></div>
+            </div>
+            <div class="mission-actions">
+                <button class="btn btn-primary" id="btn-complete-mission-control" type="button">
+                    Mission Control <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-secondary" id="btn-complete-restart" type="button">
+                    Restart Mission
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth.js?v=9.0-android-universal"></script>
+    <script src="questions.js?v=9.0-android-universal"></script>
+    <script src="app.js?v=9.0-android-universal"></script>
+</body>
+</html>
